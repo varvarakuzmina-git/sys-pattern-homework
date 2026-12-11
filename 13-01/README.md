@@ -16,7 +16,7 @@
 
 nmap -A 192.168.100.10
 
-###Результаты сканирования (разрешенные сетевые службы):
+### Результаты сканирования (разрешенные сетевые службы):
 ![Скриншот 1](nmap_scan1.png)
 ![Скриншот 2](nmap_scan2.png)
 ![Скриншот 3](nmap_scan3.png)
@@ -46,17 +46,17 @@ nmap -A 192.168.100.10
 **3. Обнаруженные уязвимости**
 По результатам сканирования были найдены версии ПО, для которых существуют публичные эксплойты. Поиск осуществлялся на ресурсе Exploit-DB.
 
-vsftpd 2.3.4 - Backdoor Command Execution
+1. vsftpd 2.3.4 - Backdoor Command Execution
 Служба: FTP (порт 21)
 CVE: CVE-2011-2523
 Ссылка: https://www.exploit-db.com/exploits/49757
 
-UnrealIRCd 3.2.8.1 - Backdoor Command Execution
+3. UnrealIRCd 3.2.8.1 - Backdoor Command Execution
 Служба: IRC (порт 6667)
 CVE: CVE-2010-2075
 Ссылка: https://www.exploit-db.com/exploits/16922
 
-Samba 3.0.20 < 3.0.25rc3 - 'Username' map script' Command Execution
+4. Samba 3.0.20 < 3.0.25rc3 - 'Username' map script' Command Execution
 Служба: SMB (порты 139/445)
 CVE: CVE-2007-2447
 Ссылка: https://www.exploit-db.com/exploits/16320
