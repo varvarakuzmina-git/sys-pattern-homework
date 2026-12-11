@@ -21,27 +21,6 @@ nmap -A 192.168.100.10
 ![Скриншот 2](nmap_scan2.png)
 ![Скриншот 3](nmap_scan3.png)
 
-21/tcp — FTP (vsftpd 2.3.4), разрешен анонимный вход
-22/tcp — SSH (OpenSSH 4.7p1)
-23/tcp — Telnet (Linux telnetd)
-25/tcp — SMTP (Postfix smtpd)
-53/tcp — DNS (ISC BIND 9.4.2)
-80/tcp — HTTP (Apache httpd 2.2.8)
-111/tcp — rpcbind
-139, 445/tcp — SMB (Samba)
-512, 513, 514/tcp — exec, login, shell (r-службы)
-1099/tcp — Java RMI
-1524/tcp — Bindshell (Metasploitable root shell)
-2049/tcp — NFS
-2121/tcp — FTP (ProFTPD)
-3306/tcp — MySQL (5.0.51a)
-5432/tcp — PostgreSQL
-5900/tcp — VNC
-6000/tcp — X11
-6667/tcp — IRC (UnrealIRCd)
-8009/tcp — AJP13 (Apache Jserv)
-8180/tcp — HTTP (Apache Tomcat)
-ОС: Linux 2.6.X (Ubuntu)
 
 **3. Обнаруженные уязвимости**
 По результатам сканирования были найдены версии ПО, для которых существуют публичные эксплойты. Поиск осуществлялся на ресурсе Exploit-DB.
