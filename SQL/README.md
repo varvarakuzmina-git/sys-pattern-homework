@@ -49,3 +49,36 @@ WHERE length > (SELECT AVG(length) FROM film);
 
 **Вывод:**
 В базе данных `sakila` насчитывается 489 фильмов, длительность которых превышает среднее значение по всем фильмам.
+
+## Задание 3: 
+
+
+### Выполнение
+Для решения задачи использовался подзапрос, который сначала вычисляет сумму платежей по каждому месяцу, а затем находит максимальное значение среди них. Основной запрос группирует данные по месяцу и выводит сумму и количество аренд для найденного месяца.
+
+**SQL-запрос:**
+SELECT 
+    DATE_FORMAT(p.payment_date, '%Y-%m') AS payment_month,
+    SUM(p.amount) AS total_amount,
+    COUNT(r.rental_id) AS rental_count
+FROM payment p
+LEFT JOIN rental r ON r.rental_id = p.rental_id
+GROUP BY DATE_FORMAT(p.payment_date, '%Y-%m')
+HAVING SUM(p.amount) = (
+    SELECT MAX(monthly_sum)
+    FROM (
+        SELECT SUM(amount) AS monthly_sum
+        FROM payment
+        GROUP BY DATE_FORMAT(payment_date, '%Y-%m')
+    ) AS sub
+);
+
+**Результат:**
+| payment_month | total_amount | rental_count |
+| :--- | :--- | :--- |
+| 2005-07 | 28368.91 | 6709 |
+
+![Результат Задания 3](sql_task3.png)
+
+**Вывод:**
+Наибольшая сумма платежей была получена в июле 2005 года (2005-07). Она составила 28368.91, а количество аренд за этот месяц — 6709.
